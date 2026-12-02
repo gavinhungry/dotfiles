@@ -8,6 +8,8 @@ termcapinfo screen*|xterm* 'ti@:te@:hs:ts=\E]0;:fs=\007:ds=\E]0;\007'
 hardstatus string "[%t%?] %h"
 hardstatus off
 
+defflow off
+
 # Toggle write access for all users on all windows
 bind ^l aclchg * -w '#'
 bind ^u aclchg * +w '#'
