@@ -34,7 +34,7 @@
 (add-to-list 'auto-mode-alist '("\\.target$" . conf-mode))
 (add-to-list 'auto-mode-alist '("\\.timer$" . conf-mode))
 
-(when (require 'yaml-mode nil 'noerror) ; emacs-yaml-mode
+(when (require 'yaml-mode nil 'noerror)
   (add-to-list 'auto-mode-alist '("\\.yml$" . yaml-mode)))
 
 (add-to-list 'load-path "~/.emacs.d/lib/rust-mode")
