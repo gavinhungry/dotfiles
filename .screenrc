@@ -9,6 +9,7 @@ hardstatus string "[%t%?] %h"
 hardstatus off
 
 defflow off
+maptimeout 5
 
 # Toggle write access for all users on all windows
 bind ^l aclchg * -w '#'
