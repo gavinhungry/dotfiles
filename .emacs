@@ -37,6 +37,10 @@
 (when (require 'yaml-mode nil 'noerror) ; emacs-yaml-mode
   (add-to-list 'auto-mode-alist '("\\.yml$" . yaml-mode)))
 
+(add-to-list 'load-path "~/.emacs.d/lib/rust-mode")
+(when (require 'rust-mode nil 'noerror)
+  (add-to-list 'auto-mode-alist '("\\.rs$" . rust-mode)))
+
 ; Git commit mode
 (define-derived-mode git-commit-mode text-mode "Git commit"
   (font-lock-add-keywords nil '(("^#.*$" . font-lock-comment-face)))
