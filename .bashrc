@@ -37,6 +37,10 @@ aliased() { alias $1 | cut -d= -f2- | sed -r "s/(^'|'$)//g"; }
 cmds() { compgen -c | sort | grep --color "${1:-$^}"; }
 dif() { diff --color=always "$@" | less; }
 dm() { findmnt -rno SOURCE,TARGET,FSTYPE,OPTIONS ${1:+-T $1} | column -t; }
+du() {
+  find "${1:-.}" -mindepth 1 -maxdepth 1 -type d -exec du -sh {} + 2> /dev/null | sort -rh
+}
+
 emi() { emacs --insert <("$@" 2>&1); }
 
 f() {
@@ -168,7 +172,6 @@ alias df='df -Th'
 alias diff='diff --color'
 alias dmesg='sudo dmesg -w'
 alias dt='df -t $(\df --output=fstype / | sed 1d)'
-alias du='du -h -d1'
 alias edid='sudo get-edid | edid-decode'
 alias em='emacs'
 alias entropy='cat /proc/sys/kernel/random/entropy_avail'
